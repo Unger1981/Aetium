@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AÊTIUM | Sculptural Timber Light</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@100;300;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #d4a373;
+            --text-main: #f0f0f0;
+            --transition: 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2.5rem 6%;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(5,5,5,0.7), transparent);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            letter-spacing: 16px;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 4rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.65rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.4;
+            transition: 0.4s;
+        }
+
+        .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+        /* --- FIXED HERO ADJUSTMENT --- */
+        .hero {
+            height: 100vh; /* Ensures full screen height */
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            
+            /* The requested image */
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.9)), 
+                              url('https://elumedo.de/cdn/shop/files/Lifestyle_070a7b53-148b-4a25-b5b6-db2c2bcfa5a0.png?v=1765214362&width=2000');
+            
+            /* Background containment fixes */
+            background-size: cover;
+            background-position: center 20%; /* Prevents the top of the lamp from being cut off */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Optional: Creates a high-end parallax effect */
+        }
+
+        @media (max-width: 768px) {
+            .hero { background-attachment: scroll; } /* Better performance on mobile */
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 15vw, 9rem);
+            font-weight: 400;
+            letter-spacing: -3px;
+            line-height: 0.9;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        /* --- CONTENT AREA --- */
+        .container { 
+            padding: 160px 6%;
+            background-color: var(--bg); /* Ensures no white gaps */
+            position: relative;
+            z-index: 2;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 100px;
+        }
+
+        .product-card { transition: var(--transition); }
+
+        .image-box {
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+            transition: var(--transition);
+        }
+
+        .product-card:hover img {
+            filter: brightness(1);
+            transform: scale(1.05);
+        }
+
+        .info {
+            padding: 2.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .price { color: var(--accent); font-weight: 100; }
+
+        footer {
+            padding: 100px 6%;
+            text-align: center;
+            background: #000;
+        }
+
+        .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            letter-spacing: 25px;
+            color: #0d0d0d;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Aêtium</div>
+        <ul class="nav-links">
+            <li><a href="#">Atelier</a></li>
+            <li><a href="#">Collection</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p>Sculptural Timber Light</p>
+            <h1>Aêtium</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="grid">
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="src/img/Dimmer_0bf97ea9-590e-427b-bf3e-1f63f754f042.webp" alt="Timber Lamp 1">
+                </div>
+                <div class="info">
+                    <h3>Ora Table Light</h3>
+                    <span class="price">€1.250</span>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-box">
+                    <img src="src/img/Lifestyle_a3375e30-eafd-4621-8759-bee3a2c3ce08.webp" alt="Timber Lamp 2">
+                </div>
+                <div class="info">
+                    <h3>Vertex Pillar</h3>
+                    <span class="price">€2.800</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span class="footer-brand">AÊTIUM</span>
+    </footer>
+
+</body>
+</html>
